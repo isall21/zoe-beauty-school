@@ -591,5 +591,17 @@ function tick(){let d=Math.max(0,end-Date.now()),s=Math.floor(d/1e3),v=[["Hari",
 const hh=v.map(x=>`<div><b>${String(x[1]).padStart(2,"0")}</b><span>${x[0]}</span></div>`).join("");["#cd","#cd2"].forEach(q=>{const e=$(q);if(e)e.innerHTML=hh})}
 tick();setInterval(tick,1e3);
 </script>
+<!-- Meta Pixel: Track WhatsApp Contact -->
+<script>
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('a[href*="wa.me"]');
+
+  if (!link) return;
+
+  if (typeof fbq === 'function') {
+    fbq('track', 'Contact');
+  }
+});
+</script>
 </body>
 </html>
